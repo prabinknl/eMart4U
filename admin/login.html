@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Owner login — eMart4U</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/admin.css" />
+    <link rel="icon" href="../assets/logo.png" type="image/png" />
+  </head>
+  <body class="auth-page">
+    <main class="auth-card">
+      <img
+        class="auth-logo"
+        src="../assets/logo-full.png"
+        alt="eMart4U"
+        width="180"
+        height="72"
+      />
+      <h1>Owner login</h1>
+      <p class="auth-lede">Sign in to manage products, prices, and stock.</p>
+
+      <form id="login-form" class="stack" novalidate>
+        <label class="field">
+          <span>Email</span>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            autocomplete="username"
+            required
+            inputmode="email"
+          />
+        </label>
+        <label class="field">
+          <span>Password</span>
+          <input
+            type="password"
+            id="password"
+            name="password"
+            autocomplete="current-password"
+            required
+            minlength="8"
+          />
+        </label>
+        <p class="form-error" id="login-error" hidden></p>
+        <button type="submit" class="btn btn-primary" id="login-submit">
+          Sign in
+        </button>
+      </form>
+      <p class="auth-help">
+        Need an account? Run setup once:
+        <code>php api/setup.php</code>
+      </p>
+    </main>
+    <script src="js/admin.js"></script>
+    <script>
+      AdminApp.initLogin();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,5 @@
+/data/*.sqlite
+/uploads/products/*
+!/uploads/products/.htaccess
+!/uploads/products/index.html
+cookies.txt

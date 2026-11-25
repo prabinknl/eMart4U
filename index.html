@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="eMart4U — everyday finds for your home and lifestyle. Shop Home & Living, Electronics, and Fashion Accessories."
+    />
+    <title>eMart4U — Everyday finds for home & lifestyle</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Manrope:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+    <link rel="icon" href="assets/logo.png" type="image/png" />
+  </head>
+  <body>
+    <a class="skip-link" href="#catalog">Skip to products</a>
+
+    <header class="site-header" role="banner">
+      <div class="header-inner">
+        <a class="brand" href="#top" aria-label="eMart4U home">
+          <img
+            class="brand-full"
+            src="assets/logo-full.png"
+            alt="eMart4U.com"
+            width="320"
+            height="128"
+          />
+        </a>
+
+        <form class="search-form" role="search" autocomplete="off">
+          <label class="visually-hidden" for="product-search"
+            >Search products</label
+          >
+          <input
+            id="product-search"
+            class="search-input"
+            type="search"
+            name="q"
+            placeholder="Search products…"
+            enterkeyhint="search"
+          />
+          <button type="submit" class="search-submit" aria-label="Search">
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+              <circle
+                cx="11"
+                cy="11"
+                r="7"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              />
+              <path
+                d="M16.5 16.5L21 21"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+              />
+            </svg>
+          </button>
+        </form>
+
+        <button
+          type="button"
+          class="cart-trigger"
+          id="cart-open"
+          aria-haspopup="dialog"
+          aria-controls="cart-drawer"
+          aria-expanded="false"
+        >
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+            <path
+              d="M7 7h14l-1.5 9H8.2L7 7zm0 0L6 3H3"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <circle cx="9.5" cy="20" r="1.4" fill="currentColor" />
+            <circle cx="17.5" cy="20" r="1.4" fill="currentColor" />
+          </svg>
+          <span class="cart-label">Cart</span>
+          <span class="cart-count" id="cart-count" aria-live="polite">0</span>
+        </button>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero" aria-labelledby="hero-heading">
+        <div class="hero-media">
+          <img
+            src="images/hero-lifestyle.jpg"
+            alt="Styled home products from the eMart4U collection"
+            width="1600"
+            height="1000"
+          />
+        </div>
+        <div class="hero-content">
+          <p class="hero-brand">
+            <img
+              class="brand-full"
+              src="assets/logo-full.png"
+              alt="eMart4U"
+              width="400"
+              height="160"
+            />
+          </p>
+          <h1 id="hero-heading">Everyday finds for your home and lifestyle</h1>
+          <p class="hero-lede">
+            Curated pieces for living spaces, tech days, and finishing touches.
+          </p>
+          <a class="btn btn-primary" href="#catalog">Shop the collection</a>
+        </div>
+      </section>
+
+      <section class="catalog" id="catalog" aria-labelledby="catalog-heading">
+        <div class="section-intro">
+          <h2 id="catalog-heading">Shop the collection</h2>
+          <p>Filter by category or search above to find what you need.</p>
+        </div>
+
+        <div
+          class="filters"
+          role="group"
+          aria-label="Product categories"
+          id="category-filters"
+        >
+          <button
+            type="button"
+            class="filter-chip is-active"
+            data-category="all"
+            aria-pressed="true"
+          >
+            All
+          </button>
+          <button
+            type="button"
+            class="filter-chip"
+            data-category="Home & Living"
+            aria-pressed="false"
+          >
+            Home &amp; Living
+          </button>
+          <button
+            type="button"
+            class="filter-chip"
+            data-category="Electronics"
+            aria-pressed="false"
+          >
+            Electronics
+          </button>
+          <button
+            type="button"
+            class="filter-chip"
+            data-category="Fashion Accessories"
+            aria-pressed="false"
+          >
+            Fashion Accessories
+          </button>
+        </div>
+
+        <p class="results-meta" id="results-meta" aria-live="polite"></p>
+
+        <div class="product-grid" id="product-grid"></div>
+
+        <div class="empty-state" id="empty-state" hidden>
+          <p>No products match your search and filters.</p>
+          <button type="button" class="btn btn-secondary" id="clear-filters">
+            Clear filters
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p class="footer-brand">
+        <img
+          class="brand-full"
+          src="assets/logo-full.png"
+          alt="eMart4U.com"
+          width="280"
+          height="112"
+        />
+        <span class="footer-tag">Everyday finds for home &amp; lifestyle</span>
+      </p>
+    </footer>
+
+    <div class="cart-backdrop" id="cart-backdrop" hidden></div>
+
+    <aside
+      class="cart-drawer"
+      id="cart-drawer"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="cart-title"
+      hidden
+    >
+      <div class="cart-header">
+        <h2 id="cart-title">Your cart</h2>
+        <button
+          type="button"
+          class="icon-btn"
+          id="cart-close"
+          aria-label="Close cart"
+        >
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+            <path
+              d="M6 6l12 12M18 6L6 18"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+            />
+          </svg>
+        </button>
+      </div>
+
+      <div class="cart-body" id="cart-items">
+        <p class="cart-empty" id="cart-empty">Your cart is empty.</p>
+      </div>
+
+      <div class="cart-footer">
+        <div class="cart-subtotal">
+          <span>Subtotal</span>
+          <strong id="cart-subtotal">Rs. 0</strong>
+        </div>
+        <p class="cart-note">Checkout coming soon. Your cart is saved on this device.</p>
+      </div>
+    </aside>
+
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+    <script src="js/products.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>

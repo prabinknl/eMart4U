@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Manage Products — eMart4U</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../css/admin.css" />
+    <link rel="icon" href="../../assets/logo.png" type="image/png" />
+  </head>
+  <body class="admin-page">
+    <header class="admin-header">
+      <div class="admin-header-inner">
+        <a class="admin-brand" href="../../index.html">
+          <img src="../../assets/logo-full.png" alt="eMart4U" height="40" />
+        </a>
+        <div class="admin-header-actions">
+          <span class="owner-chip" id="owner-chip">Owner</span>
+          <button type="button" class="btn btn-ghost" id="logout-btn">
+            Log out
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="admin-main">
+      <div class="admin-title-row">
+        <div>
+          <h1>Manage Products</h1>
+          <p>Search, update NPR prices &amp; stock, or open a product to edit.</p>
+        </div>
+      </div>
+
+      <form class="admin-search" id="admin-search" role="search">
+        <label class="visually-hidden" for="q">Search products</label>
+        <input
+          id="q"
+          type="search"
+          placeholder="Search by name…"
+          enterkeyhint="search"
+        />
+      </form>
+
+      <p class="results-meta" id="results-meta" aria-live="polite"></p>
+      <div id="product-list" class="product-list"></div>
+      <p class="empty-note" id="empty-note" hidden>No products match.</p>
+    </main>
+
+    <!-- Detail editor drawer -->
+    <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+    <aside
+      class="drawer"
+      id="product-drawer"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="drawer-title"
+      hidden
+    >
+      <div class="drawer-header">
+        <h2 id="drawer-title">Edit product</h2>
+        <button type="button" class="icon-btn" id="drawer-close" aria-label="Close">
+          ×
+        </button>
+      </div>
+      <form id="product-form" class="drawer-body stack" novalidate>
+        <input type="hidden" id="edit-id" name="id" />
+
+        <div class="photo-block">
+          <img id="photo-preview" class="photo-preview" alt="Product photo" />
+          <label class="btn btn-secondary file-btn">
+            Choose photo
+            <input
+              type="file"
+              id="photo-input"
+              accept="image/jpeg,image/png,image/webp,image/*"
+              capture="environment"
+              hidden
+            />
+          </label>
+          <p class="hint">JPEG, PNG, or WebP · max 5 MB</p>
+        </div>
+
+        <label class="field">
+          <span>Name</span>
+          <input id="edit-name" name="name" required maxlength="160" />
+        </label>
+
+        <label class="field">
+          <span>Description</span>
+          <textarea
+            id="edit-description"
+            name="description"
+            rows="4"
+            maxlength="2000"
+          ></textarea>
+        </label>
+
+        <div class="field-row">
+          <label class="field">
+            <span>Price (NPR)</span>
+            <input
+              id="edit-price"
+              name="price"
+              type="number"
+              inputmode="numeric"
+              min="0"
+              step="1"
+              required
+            />
+          </label>
+          <label class="field">
+            <span>Stock</span>
+            <input
+              id="edit-stock"
+              name="stock"
+              type="number"
+              inputmode="numeric"
+              min="0"
+              step="1"
+              required
+            />
+          </label>
+        </div>
+
+        <p class="form-error" id="form-error" hidden></p>
+        <button type="submit" class="btn btn-primary" id="save-btn">Save</button>
+      </form>
+    </aside>
+
+    <div class="toast" id="toast" hidden></div>
+
+    <script src="../js/admin.js"></script>
+    <script>
+      AdminApp.initProducts();
+    </script>
+  </body>
+</html>
